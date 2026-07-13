@@ -1,0 +1,6 @@
+{
+  "name": "NagarAI — Mumbai Civic Intelligence",
+  "description": "Mumbai-focused civic issue reporting and AI analysis web app",
+  "requestFramePermissions": ["microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
