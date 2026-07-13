@@ -11,9 +11,9 @@ import { TRANSLATIONS, Language } from './utils/translations';
 
 export default function App() {
   const [activePage, setActivePage] = useState<Page>('map');
-  const [apiKey, setApiKey] = useState<string>('');
+  const [apiKey, setApiKey] = useState<string>(() => import.meta.env.VITE_GEMINI_API_KEY || localStorage.getItem('gemini_key') || '');
   const [showApiKeyModal, setShowApiKeyModal] = useState<boolean>(false);
-  const [tempApiKey, setTempApiKey] = useState<string>('');
+  const [tempApiKey, setTempApiKey] = useState<string>(() => import.meta.env.VITE_GEMINI_API_KEY || localStorage.getItem('gemini_key') || '');
   const [theme, setTheme] = useState<'monsoon' | 'koli' | 'marine'>('monsoon');
   const [lang, setLang] = useState<Language>('en');
   
@@ -114,7 +114,7 @@ export default function App() {
 
   // Load API Key and Theme from localStorage on start
   useEffect(() => {
-    const savedKey = localStorage.getItem('nagarai_gemini_api_key');
+    const savedKey = import.meta.env.VITE_GEMINI_API_KEY || localStorage.getItem('gemini_key');
     if (savedKey) {
       setApiKey(savedKey);
       setTempApiKey(savedKey);
@@ -184,14 +184,14 @@ export default function App() {
   const handleSaveApiKey = () => {
     const trimmed = tempApiKey.trim();
     setApiKey(trimmed);
-    localStorage.setItem('nagarai_gemini_api_key', trimmed);
+    localStorage.setItem('gemini_key', trimmed);
     setShowApiKeyModal(false);
   };
 
   const handleClearApiKey = () => {
     setApiKey('');
     setTempApiKey('');
-    localStorage.removeItem('nagarai_gemini_api_key');
+    localStorage.removeItem('gemini_key');
     setShowApiKeyModal(false);
   };
 

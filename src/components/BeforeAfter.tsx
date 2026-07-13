@@ -5,6 +5,13 @@ import { generateVerificationFallback } from '../utils/fallbackData';
 import { translateText, Language } from '../utils/translations';
 import { GoogleGenAI } from '@google/genai';
 
+import potholesImg from '../assets/images/potholes_before_after_1783093003312.jpg';
+import waterloggingImg from '../assets/images/waterlogging_before_1783093020920.jpg';
+import streetlightsImg from '../assets/images/streetlights_before_1783093038264.jpg';
+import stormDrainImg from '../assets/images/storm_drain_desilting_1783094448628.jpg';
+import beachGarbageImg from '../assets/images/beach_garbage_before_after_1783093057642.jpg';
+import drainDesiltingImg from '../assets/images/drain_desilting_before_after_1783093078645.jpg';
+
 declare global {
   interface Window {
     GEMINI_API_KEY?: string;
@@ -23,7 +30,7 @@ function getAiClient() {
     }
   } catch (e) {}
 
-  const apiKey = (import.meta as any).env.VITE_GEMINI_API_KEY || window.GEMINI_API_KEY || localStorage.getItem('nagarai_gemini_api_key') || '';
+  const apiKey = import.meta.env.VITE_GEMINI_API_KEY || localStorage.getItem('gemini_key') || '';
   if (apiKey) {
     try {
       return new GoogleGenAI({ apiKey });
@@ -88,8 +95,8 @@ export default function BeforeAfter({ apiKey, t, lang, recentReports, setRecentR
         beforeDesc: 'Bitumen surface stripped under 120mm rainfall.',
         afterEmoji: '✅ Fully filled with rapid-hardening cold asphalt emulsion.',
         afterDesc: 'Sourced via BMC Ward H/West maintenance team.',
-        beforeImg: '/src/assets/images/potholes_before_after_1783093003312.jpg',
-        afterImg: '/src/assets/images/potholes_before_after_1783093003312.jpg',
+        beforeImg: potholesImg,
+        afterImg: potholesImg,
         status: 'Verified',
         isAiVerified: true
       },
@@ -102,7 +109,7 @@ export default function BeforeAfter({ apiKey, t, lang, recentReports, setRecentR
         beforeDesc: 'Vehicular movement paralyzed due to low-lying topography.',
         afterEmoji: '⏳ Silt blockages partially cleared, water levels reducing slowly.',
         afterDesc: 'Storm pumps deployed but working under high suction stress.',
-        beforeImg: '/src/assets/images/waterlogging_before_1783093020920.jpg',
+        beforeImg: waterloggingImg,
         status: 'Pending'
       },
       {
@@ -114,7 +121,7 @@ export default function BeforeAfter({ apiKey, t, lang, recentReports, setRecentR
         beforeDesc: 'Moisture ingress inside high-voltage junction boxes.',
         afterEmoji: '💡 Cable joints re-insulated, LED bulbs replaced completely.',
         afterDesc: 'Verified by Ward S Electrical Engineer team.',
-        beforeImg: '/src/assets/images/streetlights_before_1783093038264.jpg',
+        beforeImg: streetlightsImg,
         status: 'Verified'
       },
       {
@@ -126,8 +133,8 @@ export default function BeforeAfter({ apiKey, t, lang, recentReports, setRecentR
         beforeDesc: 'Severe blockages leading to minor backwater flooding.',
         afterEmoji: '❌ Plastic bags floating on surface cleared; main silt remains.',
         afterDesc: 'Excavators failed to arrive. Hand clearing is incomplete.',
-        beforeImg: '/src/assets/images/storm_drain_desilting_1783094448628.jpg',
-        afterImg: '/src/assets/images/storm_drain_desilting_1783094448628.jpg',
+        beforeImg: stormDrainImg,
+        afterImg: stormDrainImg,
         status: 'Incomplete'
       },
       {
@@ -139,8 +146,8 @@ export default function BeforeAfter({ apiKey, t, lang, recentReports, setRecentR
         beforeDesc: 'Stagnant water forming mosquito breeding pools.',
         afterEmoji: '✅ Entire waste heap excavated & trucked to Kanjurmarg landfill.',
         afterDesc: 'Disinfected with lime and bleaching powder sprays.',
-        beforeImg: '/src/assets/images/beach_garbage_before_after_1783093057642.jpg',
-        afterImg: '/src/assets/images/beach_garbage_before_after_1783093057642.jpg',
+        beforeImg: beachGarbageImg,
+        afterImg: beachGarbageImg,
         status: 'Verified'
       },
       {
@@ -152,8 +159,8 @@ export default function BeforeAfter({ apiKey, t, lang, recentReports, setRecentR
         beforeDesc: 'Wasting thousands of liters of clean drinking water.',
         afterEmoji: '✅ Joint patched with external collar clamp & welded.',
         afterDesc: 'BMC Hydraulic team completed job under 4-hour SLA.',
-        beforeImg: '/src/assets/images/drain_desilting_before_after_1783093078645.jpg',
-        afterImg: '/src/assets/images/drain_desilting_before_after_1783093078645.jpg',
+        beforeImg: drainDesiltingImg,
+        afterImg: drainDesiltingImg,
         status: 'Verified'
       }
     ];

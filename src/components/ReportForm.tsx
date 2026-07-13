@@ -23,7 +23,7 @@ function getAiClient() {
     }
   } catch (e) {}
 
-  const apiKey = (import.meta as any).env.VITE_GEMINI_API_KEY || window.GEMINI_API_KEY || localStorage.getItem('nagarai_gemini_api_key') || '';
+  const apiKey = import.meta.env.VITE_GEMINI_API_KEY || localStorage.getItem('gemini_key') || '';
   if (apiKey) {
     try {
       return new GoogleGenAI({ apiKey });

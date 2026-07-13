@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { ArrowRight, Globe, Navigation, Compass, MapPin, Activity, PhoneCall, HeartPulse, ShieldAlert, Crosshair, HelpCircle, Loader2 } from 'lucide-react';
 import { WardPin, MAP_PINS, Page, MUMBAI_WARDS } from '../types';
 import { MAP_PIN_TRANSLATIONS, Language } from '../utils/translations';
+import mumbaiSatelliteTexture from '../assets/images/mumbai_satellite_texture_1782558405322.jpg';
 
 interface WardMapProps {
   onSelectPinForReport: (pin: WardPin) => void;
@@ -491,7 +492,7 @@ export default function WardMap({ onSelectPinForReport, setActivePage, t, lang }
             {/* Satellite Landmass Imagery */}
             <g clipPath="url(#mumbaiClip)">
               <image
-                href="/src/assets/images/mumbai_satellite_texture_1782558405322.jpg"
+                href={mumbaiSatelliteTexture}
                 x="50"
                 y="80"
                 width="470"
@@ -508,7 +509,7 @@ export default function WardMap({ onSelectPinForReport, setActivePage, t, lang }
 
             <g clipPath="url(#thaneClip)">
               <image
-                href="/src/assets/images/mumbai_satellite_texture_1782558405322.jpg"
+                href={mumbaiSatelliteTexture}
                 x="50"
                 y="80"
                 width="470"
